@@ -1,0 +1,46 @@
+@model Animal
+@* Vue partielle : champs communs aux pages Create et Edit *@
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <label asp-for="Nom" class="form-label"></label>
+        <input asp-for="Nom" class="form-control" placeholder="ex. Biscuit" />
+        <span asp-validation-for="Nom" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="NumeroDossier" class="form-label"></label>
+        <input asp-for="NumeroDossier" class="form-control" placeholder="ex. DOS-0006" />
+        <span asp-validation-for="NumeroDossier" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Suivi" class="form-label"></label>
+        <select asp-for="Suivi" asp-items="ViewBag.ListeSuivi" class="form-select">
+            <option value="">Choisir un suivi</option>
+        </select>
+        <span asp-validation-for="Suivi" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="ProprietaireId" class="form-label"></label>
+        <select asp-for="ProprietaireId" asp-items="ViewBag.ListeProprietaires" class="form-select">
+            <option value="">Choisir un propriétaire</option>
+        </select>
+        <span asp-validation-for="ProprietaireId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Age" class="form-label"></label>
+        <input asp-for="Age" class="form-control" />
+        <span asp-validation-for="Age" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="DateNaissance" class="form-label"></label>
+        <input asp-for="DateNaissance" class="form-control" />
+        <span asp-validation-for="DateNaissance" class="text-danger"></span>
+    </div>
+</div>

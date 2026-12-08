@@ -1,0 +1,82 @@
+﻿@{
+    // Contrôleur courant, pour mettre en évidence le lien actif dans la barre de navigation
+    string controleur = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    string Actif(string nom) => controleur == nom ? "active" : "";
+    string aujourdhui = DateTime.Today.ToString("dddd d MMMM yyyy", new System.Globalization.CultureInfo("fr-CA"));
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Clinique vétérinaire</title>
+    <script type="importmap"></script>
+    @* Thème Bootswatch « Zephyr » (remplace le Bootstrap par défaut) *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/zephyr/bootstrap.min.css" />
+    @* Icônes Bootstrap *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    @* Toastr (notifications) *@
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/CliniqueVeterinaireMVC.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="entete sticky-top">
+        <nav class="navbar navbar-expand-md py-3">
+            <div class="container">
+                <a class="marque" asp-controller="Home" asp-action="Index">
+                    <span class="marque-icone"><i class="bi bi-heart-pulse"></i></span>
+                    <span class="marque-texte">
+                        <strong>Clinique vétérinaire</strong>
+                        <small>Gestion des dossiers</small>
+                    </span>
+                </a>
+
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                        aria-controls="menuPrincipal" aria-expanded="false" aria-label="Afficher le menu">
+                    <i class="bi bi-list fs-3"></i>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav nav-pilules mx-md-auto">
+                        <li class="nav-item">
+                            <a class="nav-link @Actif("Home")" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-house"></i> Accueil
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @Actif("Animal")" asp-controller="Animal" asp-action="Index">
+                                <i class="bi bi-clipboard2-pulse"></i> Animaux
+                            </a>
+                        </li>
+                    </ul>
+                    <span class="date-du-jour d-none d-lg-inline">
+                        <i class="bi bi-calendar3"></i> @aujourdhui
+                    </span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="contenu">
+        <div class="container">
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="pied">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between gap-1">
+            <span><i class="bi bi-heart-pulse"></i> Clinique vétérinaire &copy; @DateTime.Now.Year</span>
+            <span>PROG 1383 — CCNB, campus de Bathurst</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @* Notifications TempData affichées avec Toastr sur toutes les pages *@
+    <partial name="_Notification" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

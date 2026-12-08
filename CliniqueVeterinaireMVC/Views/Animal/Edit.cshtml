@@ -1,0 +1,36 @@
+@model Animal
+@{
+    ViewData["Title"] = "Modifier un animal";
+}
+
+<div class="mx-auto" style="max-width: 760px;">
+    <a asp-action="Index" class="text-decoration-none text-muted small">
+        <i class="bi bi-arrow-left"></i> Retour à la liste
+    </a>
+
+    <div class="mt-3 mb-4">
+        <p class="surtitre">Dossier @Model.NumeroDossier</p>
+        <h1 class="titre-page">Modifier « @Model.Nom »</h1>
+        <p class="sous-titre">Mettez à jour les informations de l'animal.</p>
+    </div>
+
+    <div class="carte">
+        <div class="carte-corps">
+            <form asp-action="Edit" method="post">
+                <input asp-for="Id" type="hidden" />
+                <partial name="_FormulaireAnimal" model="Model" />
+
+                <div class="d-flex gap-2 mt-5">
+                    <button type="submit" class="btn btn-principal">
+                        <i class="bi bi-pencil"></i> Enregistrer
+                    </button>
+                    <a asp-action="Index" class="btn btn-discret">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

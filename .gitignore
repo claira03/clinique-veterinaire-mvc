@@ -1,0 +1,11 @@
+# Visual Studio / .NET : fichiers générés et locaux
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+appsettings.*.local.json
+
+# Outils locaux
+.claude/

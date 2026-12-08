@@ -1,0 +1,78 @@
+@model IEnumerable<Animal>
+@{
+    ViewData["Title"] = "Animaux";
+
+    // Bonus : couleur de la ligne selon le suivi
+    string CouleurLigne(string suivi) => suivi switch
+    {
+        "Nouveau" => "table-info",
+        "Régulier" => "table-success",
+        "En traitement" => "table-warning",
+        "Inactif" => "table-danger",
+        _ => ""
+    };
+}
+
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+    <div>
+        <p class="surtitre">Dossiers</p>
+        <h1 class="titre-page">Animaux</h1>
+        <p class="sous-titre">@Model.Count() animaux suivis à la clinique</p>
+    </div>
+    <a asp-action="Create" class="btn btn-principal align-self-start align-self-md-auto">
+        <i class="bi bi-plus-lg"></i> Ajouter un animal
+    </a>
+</div>
+
+@* Bonus : légende des couleurs de ligne selon le suivi *@
+<div class="legende mb-3">
+    @foreach (var valeur in Animal.ValeursSuivi)
+    {
+        <span><i class="pastille @CouleurLigne(valeur)"></i> @valeur</span>
+    }
+</div>
+
+<div class="carte">
+    <div class="table-responsive">
+        <table class="table tableau">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.Nom)</th>
+                    <th>@Html.DisplayNameFor(m => m.NumeroDossier)</th>
+                    <th>@Html.DisplayNameFor(m => m.Suivi)</th>
+                    <th>@Html.DisplayNameFor(m => m.Age)</th>
+                    <th>@Html.DisplayNameFor(m => m.DateNaissance)</th>
+                    <th>@Html.DisplayNameFor(m => m.ProprietaireId)</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var animal in Model)
+                {
+                    <tr class="@CouleurLigne(animal.Suivi)">
+                        <td class="nom-animal">@animal.Nom</td>
+                        <td class="dossier">@animal.NumeroDossier</td>
+                        <td>@animal.Suivi</td>
+                        <td>@animal.Age</td>
+                        <td>@animal.DateNaissance.ToString("yyyy-MM-dd")</td>
+                        <td>@animal.Proprietaire?.Nom</td>
+                        <td class="text-end text-nowrap">
+                            @* Sur les écrans étroits, seule l'icône est affichée *@
+                            <a asp-action="Edit" asp-route-id="@animal.Id" class="btn btn-ligne" title="Modifier">
+                                <i class="bi bi-pencil"></i><span class="d-none d-xxl-inline"> Modifier</span>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@animal.Id" class="btn btn-ligne danger ms-1" title="Supprimer">
+                                <i class="bi bi-trash3"></i><span class="d-none d-xxl-inline"> Supprimer</span>
+                            </a>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="7" class="text-center text-muted py-5">Aucun animal enregistré.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

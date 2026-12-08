@@ -1,0 +1,15 @@
+@* Vue partielle : affiche les messages TempData avec Toastr *@
+@if (TempData["success"] != null)
+{
+    <script>
+        toastr.options = { positionClass: "toast-bottom-right", timeOut: 4000, progressBar: true };
+        toastr.success(@Json.Serialize(TempData["success"]));
+    </script>
+}
+@if (TempData["error"] != null)
+{
+    <script>
+        toastr.options = { positionClass: "toast-bottom-right", timeOut: 4000, progressBar: true };
+        toastr.error(@Json.Serialize(TempData["error"]));
+    </script>
+}
